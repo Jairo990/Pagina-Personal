@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1A2B">
 <title>Jairo Andrey Arroyo García | Página personal</title>
 <meta name="description" content="Pagina personal de Jairo Arroyo. :)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,28 +50,28 @@
         </defs>
 
         <!-- doble borde exterior -->
-        <circle cx="200" cy="200" r="197" fill="none" stroke="#12263A" stroke-width="2.5"/>
-        <circle cx="200" cy="200" r="191" fill="none" stroke="#12263A" stroke-width="1"/>
+        <circle cx="200" cy="200" r="197" fill="none" stroke="#A7B9CB" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="191" fill="none" stroke="#A7B9CB" stroke-width="1"/>
 
         <!-- hexagrama (dos triángulos) -->
-        <g fill="none" stroke="#0E7C86" stroke-width="2" stroke-linejoin="round">
+        <g fill="none" stroke="#2FB5C1" stroke-width="2" stroke-linejoin="round">
           <polygon points="200,12 362.8,294 37.2,294"/>
           <polygon points="200,388 37.2,106 362.8,106"/>
         </g>
 
         <!-- doble borde interior, pegado a la foto -->
-        <circle cx="200" cy="200" r="148" fill="#E9EFF3" stroke="#12263A" stroke-width="2.5"/>
+        <circle cx="200" cy="200" r="148" fill="#12273F" stroke="#A7B9CB" stroke-width="2.5"/>
         <circle cx="200" cy="200" r="154" fill="none" stroke="#F0B13A" stroke-width="3"/>
 
         <!-- puntas del hexagrama -->
-        <g fill="#F0B13A" stroke="#12263A" stroke-width="2">
+        <g fill="#F0B13A" stroke="#0B1A2B" stroke-width="2">
           <circle cx="200" cy="12" r="6"/><circle cx="362.8" cy="106" r="6"/>
           <circle cx="362.8" cy="294" r="6"/><circle cx="200" cy="388" r="6"/>
           <circle cx="37.2" cy="294" r="6"/><circle cx="37.2" cy="106" r="6"/>
         </g>
 
         <!-- lunas y destellos entre las puntas -->
-        <g fill="#12263A">
+        <g fill="#A7B9CB">
           <use href="#luna" transform="rotate(30 200 200) translate(200 28) rotate(90)"/>
           <use href="#destello" transform="rotate(90 200 200) translate(200 28)"/>
           <use href="#luna" transform="rotate(150 200 200) translate(200 28) rotate(90)"/>
@@ -94,14 +95,14 @@
     <h2>Formación académica</h2>
     <ol class="tiempo">
       <li>
-        <p class="periodo">2024 – actualidad</p>
-        <h3>Ingeniería en Sistemas Computacionales</h3>
-        <p>Instituto Politecnico Nacional (ESCOM).</p>
-      </li>
-      <li>
         <p class="periodo">2020 – 2023</p>
         <h3>Sistemas Automotrices</h3>
         <p>Vocacional 3 "Estanislao Ramirez Ruiz". </p>
+      </li>
+      <li>
+        <p class="periodo">2024 – actualidad</p>
+        <h3>Ingeniería en Sistemas Computacionales</h3>
+        <p>Instituto Politecnico Nacional (ESCOM).</p>
       </li>
     </ol>
   </div>
@@ -236,10 +237,21 @@
 <section class="bloque descargas" id="descargas">
   <div class="wrap">
     <h2>CV y llave pública</h2>
-    <p>Descarga mi currículum en PDF o mi llave pública.</p>
+    <p>Descarga mi currículum en PDF, o descarga y copia mi llave pública.</p>
     <div class="acciones">
       <a class="btn" href="CV.pdf" download>Descargar mi CV (PDF)</a>
-      <a class="btn claro" href="LLAVE" download>Mi llave pública</a>
+      <a class="btn claro" href="llave_publica.pem" download>Descargar mi llave pública</a>
+    </div>
+
+    <div class="llave-caja">
+      <div class="llave-barra">
+        <span>Llave pública RSA-2048 (formato PEM)</span>
+        <button class="btn claro" id="copiar" type="button">Copiar llave</button>
+      </div>
+      <!-- PEGA AQUÍ el contenido completo de tu llave_publica.pem (con las líneas BEGIN y END) -->
+      <pre class="llave" id="llave" tabindex="0">-----BEGIN PUBLIC KEY-----
+PEGA_AQUI_EL_CONTENIDO_DE_TU_LLAVE_PUBLICA
+-----END PUBLIC KEY-----</pre>
     </div>
   </div>
 </section>
@@ -247,7 +259,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span>2026</span> | Jairo Andrey Arroyo Garcia :)</div>
+  <div class="wrap">© <span id="año">2026</span> | Jairo Andrey Arroyo Garcia :)</div>
 </footer>
 
 <script>
@@ -293,6 +305,39 @@
       dibujar();
       if (paso <= total) setTimeout(tick, 70);
     }, 500);
+  })();
+
+  // 3) Copiar la llave pública
+  (function () {
+    var btn = document.getElementById('copiar');
+    var pre = document.getElementById('llave');
+    if (!btn || !pre) return;
+    function avisar(txt) {
+      var original = 'Copiar llave';
+      btn.textContent = txt;
+      setTimeout(function () { btn.textContent = original; }, 2000);
+    }
+    function copiarAntiguo(texto) {
+      var ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    btn.addEventListener('click', function () {
+      var texto = pre.textContent.trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto)
+          .then(function () { avisar('¡Copiada!'); })
+          .catch(function () { avisar(copiarAntiguo(texto) ? '¡Copiada!' : 'No se pudo copiar'); });
+      } else {
+        avisar(copiarAntiguo(texto) ? '¡Copiada!' : 'No se pudo copiar');
+      }
+    });
   })();
 
   document.getElementById('año').textContent = new Date().getFullYear();
